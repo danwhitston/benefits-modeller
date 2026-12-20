@@ -288,5 +288,10 @@ let partner_net_earnings = £0
 let partner_has_limited_capability_for_work_related_activity = true # Is this correct?
 let uc_housing_type = Housing_type.none
 let uc_unearned_income = £0
+# Example 1 has no eligible childcare costs and no disabled child additions,
+# so pin these too; left open, they let the solver raise the maximum amount
+let childcare_spend = £0
+let number_of_children_with_lower_rate = 0
+let number_of_children_with_higher_rate = 0
 
 verify uc_maximum_amount == £1290.55

@@ -97,6 +97,10 @@ python3 ben_to_z3.py SAMPLE_BENEFIT_RULES.ben
 
 This assumes that both antlr4 and z3_solver are installed and accessible from the Python path.
 
+## Errata
+
+The project report's appendix says that verifying Test Case 1 "produces a disproof, because it's possible to reach £1290.56". That came from a bug in the runner: `verify` called Z3's `prove()`, which uses a fresh solver and so ignored the benefit rules and the test case's `let` values. The runner now checks each `verify` claim against the model itself (December 2026). Test Case 1 also now pins childcare costs and disabled child additions to zero, as Example 1 describes, and its £1290.55 maximum amount is proved.
+
 ## Contributing
 
 This is not currently open to outside contributions.
