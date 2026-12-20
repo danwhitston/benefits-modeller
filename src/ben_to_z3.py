@@ -109,8 +109,26 @@ class SmtLibConverter(BENEFIT_LANGUAGEVisitor):
             print("\nThe system is satisfiable.")
         else:
             print("\nThe system is not satisfiable.")
+
+        # The claim must hold in every model that satisfies the rules and
+        # the test case's let statements. Z3's prove() starts a fresh solver
+        # without those assertions, so instead ask the existing solver
+        # whether the negated claim is satisfiable alongside them.
+        claim = solver_objects[var_name] == var_value
         print("\nResult of validity check:")
-        print(prove(solver_objects[var_name] == var_value))
+        s.push()
+        s.add(Not(claim))
+        result = s.check()
+        if result == unsat:
+            print("proved:", claim)
+        elif result == sat:
+            model = s.model()
+            print("counterexample: the rules and test values also allow",
+                  var_name, "=", model.eval(solver_objects[var_name]))
+            print(model)
+        else:
+            print("unknown: Z3 could not decide", claim)
+        s.pop()
 
     # Visit a parse tree produced by BENEFIT_LANGUAGEParser#declare_function.
     def visitDeclare_function(self, ctx: BENEFIT_LANGUAGEParser.Declare_functionContext):
